@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soylu İnşaat Taahhüt | Soylu Şirketler Grubu</title>
+  <meta name="description" content="Soylu İnşaat Taahhüt - Modern mühendislik, akıllı bina tasarımları, BIM teknolojisi, sismik izolatörlü kamu yapıları ve sürdürülebilir yapı çözümleri." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F0F0F',
+            charcoal: '#171717',
+            graphite: '#222222',
+            gold: {
+              200: '#F3E1AC',
+              300: '#E5C778',
+              400: '#D4AF37',
+              500: '#C9A24B',
+              600: '#A6812E',
+              700: '#7D5E1B',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0F0F0F;
+      color: #F4F1EA;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E1AC 0%, #D4AF37 45%, #A6812E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border {
+      border-color: rgba(201, 162, 75, 0.25);
+    }
+    .gold-border-hover:hover {
+      border-color: rgba(212, 175, 55, 0.75);
+    }
+    .glass-card {
+      background: rgba(23, 23, 23, 0.85);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian">
+
+  <!-- Üst Navigasyon -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <!-- Geometrik Altın Monogram Logo (PDF Kimliği) -->
+        <svg class="w-11 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="soyluGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F3E1AC"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#9B7523"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#soyluGold)" stroke-width="2" fill="#161616"/>
+          <path d="M18 46V20L34 38V16H46M46 18V44L30 26V48H18" stroke="url(#soyluGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="font-display text-xl tracking-[0.2em] font-bold gold-gradient-text block leading-none">SOYLU</span>
+          <span class="text-[10px] tracking-[0.26em] text-neutral-400 uppercase mt-1 block">İnşaat Taahhüt</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-neutral-300">
+        <a href="#kurumsal" class="hover:text-gold-400 transition-colors">Kurumsal</a>
+        <a href="#yaklasimimiz" class="hover:text-gold-400 transition-colors">Yenilikçi Yaklaşım</a>
+        <a href="#projeler" class="hover:text-gold-400 transition-colors">Projelerimiz</a>
+        <a href="#galeri" class="hover:text-gold-400 transition-colors">Saha &amp; Mimari Galeri</a>
+        <a href="#gucumuz" class="hover:text-gold-400 transition-colors">Grup Sinerjisi</a>
+        <a href="#sosyal" class="hover:text-gold-400 transition-colors">Sosyal Sorumluluk</a>
+        <a href="#iletisim" class="px-5 py-2.5 rounded-lg border border-gold-500/60 text-gold-300 hover:bg-gold-500 hover:text-obsidian font-semibold transition-all">İletişim</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="lg:hidden text-gold-400 p-2" aria-label="Menüyü Aç">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobil Menü -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-charcoal border-b border-gold-500/20 px-6 py-4 space-y-2.5 text-sm">
+      <a href="#kurumsal" class="block py-2 text-neutral-200 hover:text-gold-400">Kurumsal</a>
+      <a href="#yaklasimimiz" class="block py-2 text-neutral-200 hover:text-gold-400">Yenilikçi Yaklaşım</a>
+      <a href="#projeler" class="block py-2 text-neutral-200 hover:text-gold-400">Projelerimiz</a>
+      <a href="#galeri" class="block py-2 text-neutral-200 hover:text-gold-400">Saha &amp; Mimari Galeri</a>
+      <a href="#gucumuz" class="block py-2 text-neutral-200 hover:text-gold-400">Grup Sinerjisi</a>
+      <a href="#sosyal" class="block py-2 text-neutral-200 hover:text-gold-400">Sosyal Sorumluluk</a>
+      <a href="#iletisim" class="block py-2 text-gold-400 font-semibold">İletişim</a>
+    </div>
+  </header>
+
+  <!-- Hero Vitrini -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85" alt="Modern Gökdelen ve Cam Cephe Mimarisi" class="w-full h-full object-cover opacity-35" />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/65"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal/90 border border-gold-500/35 text-gold-300 text-xs tracking-[0.2em] uppercase">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          Soylu Şirketler Grubu Güvencesiyle
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+          Türkiye’nin Yarınlarını <br/>
+          <span class="gold-gradient-text">Mühendislik ve Güvenle</span> <br/>
+          İnşa Ediyoruz
+        </h1>
+
+        <p class="text-neutral-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Akıllı bina tasarımları, BIM tabanlı mühendislik süreçleri, modüler inşaat çözümleri ve kendi demir-çelik tedarik gücümüzle; sismik izolatörlü kamu hastanelerinden modern iş kulelerine kadar kalıcı eserler üretiyoruz.
+        </p>
+
+        <div class="pt-3 flex flex-wrap gap-4">
+          <a href="#projeler" class="px-7 py-3.5 bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold rounded-lg hover:brightness-110 transition-all shadow-lg shadow-gold-500/15">
+            Projelerimizi İnceleyin
+          </a>
+          <a href="#galeri" class="px-7 py-3.5 bg-charcoal/85 border border-gold-500/40 text-gold-300 font-semibold rounded-lg hover:border-gold-400 transition-all">
+            Mimari &amp; Saha Galerisi
+          </a>
+        </div>
+
+        <!-- Hızlı Metrik Şeridi -->
+        <div class="pt-6 grid grid-cols-3 gap-6 border-t border-neutral-800/80 max-w-xl">
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">100+</p>
+            <p class="text-xs text-neutral-400 mt-1">Günlük Beton Mikseri Kapasitesi</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">%100 BIM</p>
+            <p class="text-xs text-neutral-400 mt-1">Dijital İkiz &amp; Statik Entegrasyon</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">4 Sektör</p>
+            <p class="text-xs text-neutral-400 mt-1">Entegre Holding Sinerjisi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ Çoklu Görsel Kolaj & Grup Özeti -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl overflow-hidden border gold-border h-44 relative group">
+            <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=80" alt="Modern Hastane Kompleksi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex items-end p-3.5">
+              <span class="text-xs font-semibold text-gold-300">Kamu &amp; Sağlık Yapıları</span>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border gold-border h-44 relative group">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Modern Cam Plaza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex items-end p-3.5">
+              <span class="text-xs font-semibold text-gold-300">Ticari &amp; Ofis Kuleleri</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card border gold-border rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-gold-400">Uçtan Uca İnşaat Gücü</p>
+              <h2 class="font-display text-lg text-white mt-0.5">Entegre Üretim ve Taahhüt</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-gold-500/15 text-gold-300 text-xs font-semibold">ISO &amp; BIM</span>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold shrink-0">01</span>
+              <p class="text-neutral-300 leading-relaxed"><strong class="text-white">Stratejik Demir Tedariği:</strong> Grup bünyesindeki demir üretimi ve ihracat ağı ile kesintisiz yapısal hammadde güvencesi.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold shrink-0">02</span>
+              <p class="text-neutral-300 leading-relaxed"><strong class="text-white">Sismik İzolatörlü Yapılar:</strong> Büyük ölçekli hastane ve kamu projelerinde ileri deprem güvenliği teknolojisi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kurumsal & Vizyon -->
+  <section id="kurumsal" class="py-24 bg-charcoal border-y border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-14 items-center">
+      <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-center">
+        <div class="col-span-7 rounded-2xl overflow-hidden border gold-border shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85" alt="Şantiye Mühendislik Yönetimi" class="w-full h-[420px] object-cover" />
+        </div>
+        <div class="col-span-5 space-y-4">
+          <div class="rounded-2xl overflow-hidden border gold-border h-48">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Kule Vinç ve Betonarme İmalat" class="w-full h-full object-cover" />
+          </div>
+          <div class="bg-obsidian border border-gold-500/40 rounded-2xl p-5">
+            <p class="font-display text-gold-400 text-xs tracking-widest uppercase">Soylu İnşaat Taahhüt</p>
+            <p class="text-neutral-300 text-xs mt-2 leading-relaxed">
+              Selçuk Soylu liderliğinde; Adapazarı/Sakarya merkezli inşaat taahhüt, demir ihracatı, otel işletmeciliği ve tarım ticareti yatırımları.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Kurumsal Profil</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-snug">
+          Sağlam Temeller, <span class="gold-gradient-text">Yenilikçi Mühendislik</span>
+        </h2>
+        <p class="text-neutral-300 leading-relaxed">
+          Soylu İnşaat Taahhüt, Soylu Şirketler Grubu’nun sanayi, ihracat ve turizm yatırımlarından gelen köklü kurumsal birikimini modern şehircilik anlayışıyla birleştirerek Türkiye genelinde nitelikli üst yapı ve altyapı projeleri hayata geçirmektedir.
+        </p>
+        <p class="text-neutral-400 leading-relaxed text-sm">
+          Çeşitlendirilmiş grup portföyümüzün sağladığı finansal istikrar ve kendi demir-çelik üretim tedarik zincirimiz sayesinde; en karmaşık mühendislik yapılarını zamanında, uluslararası kalite normlarında ve yüksek iş güvenliği standartlarıyla teslim ediyoruz.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-3">
+          <div class="p-4 rounded-xl bg-obsidian/80 border gold-border">
+            <p class="text-gold-400 font-bold text-sm">Risk Dağılımı</p>
+            <p class="text-neutral-400 text-xs mt-1">Çok sektörlü holding yapısıyla kesintisiz finansal güç.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/80 border gold-border">
+            <p class="text-gold-400 font-bold text-sm">Hızlı İmalat</p>
+            <p class="text-neutral-400 text-xs mt-1">Günde 100 mikser beton döküm kapasitesine ulaşan saha organizasyonu.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/80 border gold-border">
+            <p class="text-gold-400 font-bold text-sm">Deprem Güvenliği</p>
+            <p class="text-neutral-400 text-xs mt-1">Sismik izolatör katı ve ileri zemin mühendisliği çözümleri.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İnşaat Sektöründeki Yenilikçi Yaklaşımlar -->
+  <section id="yaklasimimiz" class="py-24 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Teknoloji &amp; Metodoloji</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">İnşaat Sektöründeki Yenilikçi Yaklaşımlarımız</h2>
+        <p class="text-neutral-400 text-sm sm:text-base">
+          Modern mühendislik disiplinlerini çevre dostu malzemeler, modüler sistemler ve ileri dijital modelleme teknolojileriyle bütünleştiriyoruz.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Kart 1 -->
+        <div class="bg-charcoal border gold-border gold-border-hover rounded-2xl overflow-hidden transition-all group flex flex-col">
+          <div class="h-40 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Akıllı Bina Otomasyonu ve Modern İç Mimari" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+          </div>
+          <div class="p-6 pt-2 flex-1 flex flex-col">
+            <div class="w-11 h-11 -mt-8 relative z-10 rounded-xl bg-obsidian border border-gold-500/40 flex items-center justify-center text-gold-400 mb-4 group-hover:bg-gold-500 group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Akıllı Bina Tasarımları</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Enerji verimliliği, merkezi otomasyon ve ileri teknolojik altyapı ile işletme maliyetlerini minimize eden akıllı yapılar tasarlıyoruz.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kart 2 -->
+        <div class="bg-charcoal border gold-border gold-border-hover rounded-2xl overflow-hidden transition-all group flex flex-col">
+          <div class="h-40 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80" alt="Çevre Dostu Sürdürülebilir Modern Yapı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+          </div>
+          <div class="p-6 pt-2 flex-1 flex flex-col">
+            <div class="w-11 h-11 -mt-8 relative z-10 rounded-xl bg-obsidian border border-gold-500/40 flex items-center justify-center text-gold-400 mb-4 group-hover:bg-gold-500 group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Çevre Dostu Yapılar</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Yenilenebilir enerji kaynakları ve geri dönüştürülebilir yapı malzemeleri kullanarak sürdürülebilirlik ilkesini her projede gözetiyoruz.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kart 3 -->
+        <div class="bg-charcoal border gold-border gold-border-hover rounded-2xl overflow-hidden transition-all group flex flex-col">
+          <div class="h-40 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" alt="Modüler İnşaat ve Mühendislik" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+          </div>
+          <div class="p-6 pt-2 flex-1 flex flex-col">
+            <div class="w-11 h-11 -mt-8 relative z-10 rounded-xl bg-obsidian border border-gold-500/40 flex items-center justify-center text-gold-400 mb-4 group-hover:bg-gold-500 group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Modüler İnşaat</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Prefabrik ve esnek yapısal çözümlerle saha montaj sürelerini kısaltıyor, hızlı, güvenilir ve verimli inşaat süreçleri sunuyoruz.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kart 4 -->
+        <div class="bg-charcoal border gold-border gold-border-hover rounded-2xl overflow-hidden transition-all group flex flex-col">
+          <div class="h-40 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="BIM Teknolojisi ve Mimari Proje Planlama" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+          </div>
+          <div class="p-6 pt-2 flex-1 flex flex-col">
+            <div class="w-11 h-11 -mt-8 relative z-10 rounded-xl bg-obsidian border border-gold-500/40 flex items-center justify-center text-gold-400 mb-4 group-hover:bg-gold-500 group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">BIM Teknolojisi</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Bina Bilgi Modellemesi (BIM) ile tasarım, statik mühendislik ve saha yapım süreçlerini tek dijital ikiz üzerinde kusursuzlaştırıyoruz.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Öne Çıkan Projeler (Filtreli + Detay Modallı) -->
+  <section id="projeler" class="py-24 bg-charcoal border-t border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Referans &amp; Portföy</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Öne Çıkan Projelerimiz</h2>
+          <p class="text-neutral-400 text-sm mt-2">Teknik künye ve detayları görüntülemek için proje kartlarına tıklayabilirsiniz.</p>
+        </div>
+
+        <!-- Kategori Filtreleri -->
+        <div class="flex flex-wrap gap-2" id="projectFilters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian transition-all">Tümü (6)</button>
+          <button data-filter="kamu" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian text-neutral-300 border border-neutral-700 hover:border-gold-500/50 transition-all">Sağlık &amp; Kamu</button>
+          <button data-filter="ticari" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian text-neutral-300 border border-neutral-700 hover:border-gold-500/50 transition-all">Ticari &amp; Ofis</button>
+          <button data-filter="konut" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian text-neutral-300 border border-neutral-700 hover:border-gold-500/50 transition-all">Rezidans &amp; Konut</button>
+          <button data-filter="endustri" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian text-neutral-300 border border-neutral-700 hover:border-gold-500/50 transition-all">Endüstri &amp; Turizm</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+        <!-- Proje 1: Sakarya Kadın Doğum ve Çocuk Hastanesi -->
+        <article data-category="kamu"
+          data-title="Sakarya Kadın Doğum ve Çocuk Hastanesi"
+          data-location="Sakarya, Türkiye"
+          data-type="Sağlık &amp; Kamu Yapısı"
+          data-specs="Zemin Altı 3 Kat + Zemin Üstü 5 Kat (Toplam 8 Kat) | Sismik İzolatör Katlı"
+          data-img="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1400&q=85"
+          data-desc="Zemin altına 3 kat ve zemin üstüne 5 kat olmak üzere toplam 8 kat olarak inşa edilen, özel deprem izolatör katı teknolojisine ve günde ortalama 100 beton mikseri kapasiteli hızlı saha organizasyonuna sahip dev sağlık kompleksi."
+          class="project-card cursor-pointer bg-obsidian border gold-border gold-border-hover rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1000&q=80" alt="Sakarya Kadın Doğum ve Çocuk Hastanesi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-obsidian/90 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+              Sağlık &amp; Kamu
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-neutral-400">
+                <span>Sakarya, Türkiye</span>
+                <span class="text-gold-400 font-medium">8 Kat • İzolatörlü</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-300 transition-colors">Sakarya Kadın Doğum ve Çocuk Hastanesi</h3>
+              <p class="text-neutral-400 text-xs leading-relaxed">
+                Yerin altına 3 kat, zeminden yukarıya 5 kat olmak üzere toplam 8 katlı, ileri deprem izolatör teknolojisine sahip bölgesel sağlık kompleksi.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
+              <span>Teknik Detayları İncele</span>
+              <span>→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proje 2: Soylu Kurumsal İş Kulesi -->
+        <article data-category="ticari"
+          data-title="Soylu Kurumsal İş ve Finans Kulesi"
+          data-location="İstanbul, Türkiye"
+          data-type="Ticari &amp; A+ Ofis Kulesi"
+          data-specs="34 Kat | Akıllı Bina Otomasyonu &amp; Giydirme Cam Cephe | BIM Seviye 3"
+          data-img="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=85"
+          data-desc="İstanbul finans hattında konumlanan, yüksek ısı ve ses yalıtımlı çift cidarlı cam cephe sistemine, akıllı enerji yönetim otomasyonuna ve modüler ofis kat planlarına sahip prestijli iş kulesi."
+          class="project-card cursor-pointer bg-obsidian border gold-border gold-border-hover rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80" alt="Soylu Kurumsal İş Kulesi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-obsidian/90 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+              Ticari &amp; Ofis
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-neutral-400">
+                <span>İstanbul, Türkiye</span>
+                <span class="text-gold-400 font-medium">A+ Akıllı Plaza</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-300 transition-colors">Soylu Kurumsal İş Kulesi</h3>
+              <p class="text-neutral-400 text-xs leading-relaxed">
+                Yüksek yalıtımlı giydirme cam cephe sistemi, BIM tabanlı mekanik otomasyon ve enerji geri kazanım üniteleriyle donatılmış modern iş merkezi.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
+              <span>Teknik Detayları İncele</span>
+              <span>→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proje 3: Soylu Vadi Modern Rezidansları -->
+        <article data-category="konut"
+          data-title="Soylu Vadi Modern Konutları"
+          data-location="Adapazarı / Sakarya, Türkiye"
+          data-type="Çağdaş Rezidans &amp; Yaşam Alanı"
+          data-specs="420 Bağımsız Bölüm | Güneş Enerjisi Destekli | Yeşil Çatı &amp; Peyzaj"
+          data-img="https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=1400&q=85"
+          data-desc="Geniş peyzaj donatıları, güneş enerjisi destekli ortak kullanım sistemleri, gri su geri kazanımı ve son deprem yönetmeliğinin üzerinde statik güvenlik kriterleriyle inşa edilen çağdaş yaşam projesi."
+          class="project-card cursor-pointer bg-obsidian border gold-border gold-border-hover rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=1000&q=80" alt="Soylu Vadi Modern Konutları" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-obsidian/90 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+              Rezidans &amp; Konut
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-neutral-400">
+                <span>Adapazarı / Sakarya</span>
+                <span class="text-gold-400 font-medium">Çevre Dostu Mimari</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-300 transition-colors">Soylu Vadi Modern Konutları</h3>
+              <p class="text-neutral-400 text-xs leading-relaxed">
+                Yenilenebilir enerji sistemleri, akıllı ev otomasyonu ve yüksek deprem dayanımıyla öne çıkan modern şehir rezidans blokları.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
+              <span>Teknik Detayları İncele</span>
+              <span>→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proje 4: Soylu Demir & Lojistik Terminali -->
+        <article data-category="endustri"
+          data-title="Soylu Demir İhracatı &amp; Liman Lojistik Üssü"
+          data-location="Marmara Liman Hattı, Türkiye"
+          data-type="Endüstriyel Tesis &amp; Lojistik"
+          data-specs="65.000 m² Kapalı Alan | Ağır Tonajlı Vinç Hatları | Modüler Çelik Konstrüksiyon"
+          data-img="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85"
+          data-desc="Soylu Şirketler Grubu’nun demir üretimi ve uluslararası ihracat operasyonlarına doğrudan hizmet veren, geniş açıklıklı modüler çelik konstrüksiyon depolama ve liman sevkiyat kompleksi."
+          class="project-card cursor-pointer bg-obsidian border gold-border gold-border-hover rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80" alt="Soylu Demir & Lojistik Terminali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-obsidian/90 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+              Endüstri &amp; Lojistik
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-neutral-400">
+                <span>Marmara Liman Hattı</span>
+                <span class="text-gold-400 font-medium">Çelik Konstrüksiyon</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-300 transition-colors">Soylu Demir &amp; Lojistik Terminali</h3>
+              <p class="text-neutral-400 text-xs leading-relaxed">
+                İnşaat demiri ihracatı ve ağır yük lojistiği operasyonları için inşa edilen yüksek dayanımlı endüstriyel depolama ve sevkiyat tesisi.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
+              <span>Teknik Detayları İncele</span>
+              <span>→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proje 5: Soylu Resort & İş Oteli -->
+        <article data-category="endustri"
+          data-title="Soylu Grand Otel &amp; Kongre Merkezi"
+          data-location="Ege &amp; Marmara Kıyı Hattı, Türkiye"
+          data-type="Turizm &amp; Otel İşletmeciliği Yatırımı"
+          data-specs="280 Oda &amp; Kongre Salonu | Akıllı İklimlendirme | Sürdürülebilir Turizm Sertifikalı"
+          data-img="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85"
+          data-desc="Soylu Otelleri’nin uluslararası misafirperverlik standartlarını yansıtan; çevre dostu enerji sistemleri, modern cam ve doğal taş cephe mimarisiyle anahtar teslim inşa edilen konaklama yatırımı."
+          class="project-card cursor-pointer bg-obsidian border gold-border gold-border-hover rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80" alt="Soylu Grand Otel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-obsidian/90 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+              Turizm &amp; Otel
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-neutral-400">
+                <span>Türkiye</span>
+                <span class="text-gold-400 font-medium">Anahtar Teslim Otel</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-300 transition-colors">Soylu Grand Otel &amp; Kongre Merkezi</h3>
+              <p class="text-neutral-400 text-xs leading-relaxed">
+                Yenilikçi konaklama konseptleri ve sürdürülebilir enerji altyapısıyla grup bünyesindeki otel işletmeciliği vizyonunu taşıyan modern tesis.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
+              <span>Teknik Detayları İncele</span>
+              <span>→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proje 6: Soylu Teknoloji ve Ticaret Kampüsü -->
+        <article data-category="ticari"
+          data-title="Soylu Ticaret &amp; Ar-Ge Kampüsü"
+          data-location="Sakarya / İstanbul Koridoru"
+          data-type="Karma Kullanım &amp; Ofis Kampüsü"
+          data-specs="48.000 m² İnşaat Alanı | Modüler Ofis Katları | %40 Enerji Tasarrufu"
+          data-img="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&w=1400&q=85"
+          data-desc="Bina Bilgi Modellemesi (BIM) ile tasarlanan, esnek modüler iç mekan bölmelerine ve yüksek gün ışığı verimliliğine sahip çağdaş ticari kampüs."
+          class="project-card cursor-pointer bg-obsidian border gold-border gold-border-hover rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&w=1000&q=80" alt="Soylu Ticaret Kampüsü" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-obsidian/90 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+              Ticari Kampüs
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-neutral-400">
+                <span>Türkiye</span>
+                <span class="text-gold-400 font-medium">Modüler &amp; BIM</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-300 transition-colors">Soylu Ticaret &amp; Ar-Ge Kampüsü</h3>
+              <p class="text-neutral-400 text-xs leading-relaxed">
+                Modüler yapı teknolojisi ve akıllı bina otomasyonuyla kurgulanan yeni nesil kurumsal çalışma ve ticaret merkezi.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
+              <span>Teknik Detayları İncele</span>
+              <span>→</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saha, Mühendislik ve Mimari Fotoğraf Galerisi -->
+  <section id="galeri" class="py-24 bg-obsidian border-t border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Görsel Vitrin</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Saha, Mühendislik ve Mimari Galeri</h2>
+        </div>
+        <p class="text-neutral-400 text-sm max-w-md">
+          Türkiye’nin modern kent siluetine değer katan yüksek katlı cam cepheler, şantiye mühendisliği ve endüstriyel altyapı karelerimiz.
+        </p>
+      </div>
+
+      <!-- Bento Grid Görsel Galeri -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden border gold-border relative group h-80 md:h-auto">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85" alt="Modern Cam Cephe ve İç Mimari" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex items-end p-6">
+            <div>
+              <span class="text-gold-400 text-xs uppercase tracking-widest font-semibold">Akıllı Yapı Teknolojisi</span>
+              <h3 class="text-white font-bold text-lg mt-1">Modern İç Mimari &amp; Yüksek Gün Işığı Verimliliği</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border gold-border relative group h-48">
+          <img src="https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80" alt="Yüksek Katlı İnşaat Kule Vinçleri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent flex items-end p-4">
+            <span class="text-xs text-neutral-200 font-medium">Yüksek Katlı Taahhüt</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border gold-border relative group h-48">
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="Çelik Konstrüksiyon ve Demir İmalatı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent flex items-end p-4">
+            <span class="text-xs text-neutral-200 font-medium">Demir &amp; Çelik Mühendisliği</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border gold-border relative group h-48">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80" alt="Modern Metropol Silueti" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent flex items-end p-4">
+            <span class="text-xs text-neutral-200 font-medium">Çağdaş Kent Mimarisi</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border gold-border relative group h-48">
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80" alt="Saha Denetimi ve BIM Kontrolü" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent flex items-end p-4">
+            <span class="text-xs text-neutral-200 font-medium">Saha Kalite Kontrolü</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grup Sinerjisi (Demir İhracatı, İnşaat, Otelcilik, Zeytinyağı) -->
+  <section id="gucumuz" class="py-24 bg-charcoal border-t border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="bg-gradient-to-br from-obsidian via-charcoal to-obsidian border gold-border rounded-3xl p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Soylu Şirketler Grubu</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Demir Üretiminden Anahtar Teslim Projelere <span class="gold-gradient-text">Entegre Güç</span>
+          </h2>
+          <p class="text-neutral-300 leading-relaxed text-sm sm:text-base">
+            Soylu İnşaat Taahhüt; grup bünyesindeki yüksek kaliteli demir hammadde üretimi ve küresel ihracat altyapısından aldığı güçle maliyet ve tedarik dalgalanmalarından etkilenmeden projelerini sürdürür.
+          </p>
+          <ul class="space-y-3 text-sm text-neutral-300 pt-2">
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-gold-400 mt-1.5 shrink-0"></span>
+              <span><strong class="text-white">Hammadde ve İhracat Ağı:</strong> Türkiye’nin inşaat sektörüne stratejik demir tedariği ve geniş uluslararası lojistik altyapısı.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-gold-400 mt-1.5 shrink-0"></span>
+              <span><strong class="text-white">Dengeli Büyüme &amp; Portföy Gücü:</strong> Farklı sektörlere yayılan yatırımlar sayesinde ekonomik dalgalanmalara karşı yüksek dayanıklılık.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+          <div class="bg-obsidian/90 border gold-border rounded-2xl p-6 space-y-2">
+            <span class="text-xs text-gold-400 font-bold tracking-widest uppercase">01 • Sanayi</span>
+            <p class="text-white font-display text-lg font-bold">Demir İhracatı</p>
+            <p class="text-neutral-400 text-xs leading-relaxed">Yüksek kaliteli hammadde üretimi ve dünyanın birçok ülkesine uzanan ihracat ağı ile inşaat sektörünün güvenilir tedarikçisi.</p>
+          </div>
+          <div class="bg-obsidian/90 border gold-border rounded-2xl p-6 space-y-2">
+            <span class="text-xs text-gold-400 font-bold tracking-widest uppercase">02 • Taahhüt</span>
+            <p class="text-white font-display text-lg font-bold">İnşaat &amp; BIM</p>
+            <p class="text-neutral-400 text-xs leading-relaxed">Akıllı bina tasarımları, modüler yapılar ve sismik izolatörlü kamu komplekslerinde öncü mühendislik.</p>
+          </div>
+          <div class="bg-obsidian/90 border gold-border rounded-2xl p-6 space-y-2">
+            <span class="text-xs text-gold-400 font-bold tracking-widest uppercase">03 • Turizm</span>
+            <p class="text-white font-display text-lg font-bold">Otel İşletmeciliği</p>
+            <p class="text-neutral-400 text-xs leading-relaxed">Sürdürülebilir konaklama konseptleri ve uluslararası pazarlarda büyüyen otel yatırımları.</p>
+          </div>
+          <div class="bg-obsidian/90 border gold-border rounded-2xl p-6 space-y-2">
+            <span class="text-xs text-gold-400 font-bold tracking-widest uppercase">04 • Tarım &amp; İhracat</span>
+            <p class="text-white font-display text-lg font-bold">Zeytinyağı Ticareti</p>
+            <p class="text-neutral-400 text-xs leading-relaxed">Üç nesillik üretim geleneği ve çevre dostu yöntemlerle Türkiye’den dünyaya ihraç edilen marka değeri.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toplumsal Sorumluluk Projeleri ve Sosyal Girişimcilik -->
+  <section id="sosyal" class="py-20 bg-obsidian border-t border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Değerlerimiz</span>
+        <h2 class="font-display text-3xl font-bold text-white mt-2">Toplumsal Sorumluluk &amp; Sosyal Girişimcilik</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-charcoal border gold-border rounded-2xl p-7 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center font-display font-bold">1</div>
+          <h3 class="text-lg font-bold text-white">Eğitime Destek</h3>
+          <p class="text-neutral-400 text-sm leading-relaxed">
+            Soylu Holding ve Soylu İnşaat olarak, başarılı öğrencilerin eğitim hayatlarına katkı sağlayan kapsamlı burs programları sunuyoruz.
+          </p>
+        </div>
+        <div class="bg-charcoal border gold-border rounded-2xl p-7 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center font-display font-bold">2</div>
+          <h3 class="text-lg font-bold text-white">Çevre Koruma</h3>
+          <p class="text-neutral-400 text-sm leading-relaxed">
+            Şantiyelerimizdeki sürdürülebilir uygulamaların yanı sıra ağaçlandırma kampanyaları ve geri dönüşüm projeleri yürütüyoruz.
+          </p>
+        </div>
+        <div class="bg-charcoal border gold-border rounded-2xl p-7 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center font-display font-bold">3</div>
+          <h3 class="text-lg font-bold text-white">Sosyal Girişimcilik</h3>
+          <p class="text-neutral-400 text-sm leading-relaxed">
+            Yerel toplulukların kalkınmasına ve istihdamına öncülük eden sosyal fayda odaklı girişimleri aktif olarak destekliyoruz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim & Resmi Künye -->
+  <section id="iletisim" class="py-24 bg-charcoal border-t border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Bize Ulaşın</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Yeni Projeler İçin Görüşelim</h2>
+        <p class="text-neutral-400 text-sm leading-relaxed">
+          Kamu ve özel sektör taahhüt projeleri, arsa geliştirme, endüstriyel tesis kurulumu ve yapısal demir tedariği için kurumsal ekibimizle iletişime geçebilirsiniz.
+        </p>
+
+        <div class="space-y-4 pt-2 text-sm">
+          <div class="p-5 rounded-xl bg-obsidian border gold-border space-y-1.5">
+            <p class="text-gold-400 font-semibold text-xs uppercase tracking-wider">Ticari Unvan &amp; Yetkili</p>
+            <p class="text-white font-bold">SOYLU İNŞAAT TAAHHÜT — Selçuk SOYLU</p>
+            <p class="text-neutral-400 text-xs">Gümrükönü V.D.: 33076678392</p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-obsidian border gold-border space-y-2">
+            <p class="text-gold-400 font-semibold text-xs uppercase tracking-wider">Merkez Adres</p>
+            <p class="text-neutral-200 leading-relaxed">
+              Yenidoğan Mah. Fabrika Cad. No:49 <br/>
+              İç Kapı No:2 Adapazarı / SAKARYA
+            </p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Yenido%C4%9Fan+Mah.+Fabrika+Cad.+No%3A49+Adapazar%C4%B1+Sakarya" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 font-semibold pt-1">
+              <span>Google Haritalar'da Aç</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div class="p-5 rounded-xl bg-obsidian border gold-border">
+            <p class="text-gold-400 font-semibold text-xs uppercase tracking-wider">Kurumsal İletişim</p>
+            <p class="text-neutral-200 mt-1">info@soyluinsaat.com.tr</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form id="contactForm" class="bg-obsidian border gold-border rounded-2xl p-7 sm:p-9 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-medium text-neutral-300 mb-2">Adınız Soyadınız</label>
+              <input type="text" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-neutral-300 mb-2">Kurum / Firma</label>
+              <input type="text" placeholder="Firma Adı (Opsiyonel)" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-medium text-neutral-300 mb-2">E-Posta Adresiniz</label>
+              <input type="email" required placeholder="ornek@firma.com" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-neutral-300 mb-2">Konu</label>
+              <select class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400">
+                <option>Yeni İnşaat / Taahhüt Projesi</option>
+                <option>Arsa Geliştirme &amp; Yatırım</option>
+                <option>Demir &amp; Yapı Malzemesi Tedariği</option>
+                <option>Kurumsal İş Birliği</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-neutral-300 mb-2">Mesajınız</label>
+            <textarea rows="4" required placeholder="Proje detaylarını veya talebinizi yazabilirsiniz..." class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold text-sm hover:brightness-110 transition-all">
+            Talebi Gönder
+          </button>
+
+          <p id="formFeedback" class="hidden text-center text-sm text-gold-300 pt-2">
+            Mesajınız alınmıştır. Soylu İnşaat Taahhüt kurumsal ekibi en kısa sürede dönüş yapacaktır.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian border-t border-gold-500/20 py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+        <span class="font-display font-bold tracking-widest text-gold-400 text-sm">SOYLU İNŞAAT TAAHHÜT</span>
+        <span>•</span>
+        <span>Selçuk SOYLU</span>
+        <span>•</span>
+        <span>Yenidoğan Mah. Fabrika Cad. No:49 İç Kapı No:2 Adapazarı / SAKARYA</span>
+      </div>
+      <p class="shrink-0">© 2026 Soylu İnşaat Taahhüt. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- Proje Detay Modal Penceresi -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-gold-500/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="relative h-64 sm:h-72">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+        <button id="closeModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/90 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-obsidian flex items-center justify-center font-bold transition-colors" aria-label="Kapat">✕</button>
+        <div class="absolute bottom-4 left-4 px-3 py-1 rounded bg-obsidian/90 border border-gold-500/40 text-gold-300 text-xs font-semibold" id="modalType"></div>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
+          <span id="modalLocation"></span>
+          <span id="modalSpecs" class="text-gold-400 font-semibold"></span>
+        </div>
+        <h3 id="modalTitle" class="font-display text-2xl font-bold text-white"></h3>
+        <p id="modalDesc" class="text-neutral-300 text-sm leading-relaxed"></p>
+        <div class="pt-3 flex justify-end">
+          <a href="#iletisim" id="modalContactLink" class="px-5 py-2.5 rounded-lg bg-gold-500 text-obsidian font-bold text-xs hover:brightness-110 transition-all">
+            Bu Proje Hakkında Bilgi Al
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobil menü
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Proje kategori filtreleme
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-gold-500', 'text-obsidian');
+          b.classList.add('bg-obsidian', 'text-neutral-300', 'border', 'border-neutral-700');
+        });
+        btn.classList.remove('bg-obsidian', 'text-neutral-300', 'border', 'border-neutral-700');
+        btn.classList.add('bg-gold-500', 'text-obsidian');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Proje Detay Modalı
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalContactLink = document.getElementById('modalContactLink');
+
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalImg').src = card.getAttribute('data-img');
+        document.getElementById('modalImg').alt = card.getAttribute('data-title');
+        document.getElementById('modalType').textContent = card.getAttribute('data-type');
+        document.getElementById('modalLocation').textContent = card.getAttribute('data-location');
+        document.getElementById('modalSpecs').textContent = card.getAttribute('data-specs');
+        document.getElementById('modalTitle').textContent = card.getAttribute('data-title');
+        document.getElementById('modalDesc').textContent = card.getAttribute('data-desc');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalContactLink.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // İletişim formu geri bildirimi
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
