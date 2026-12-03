@@ -846,4 +846,94 @@
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => {
-          b.classList.
+          b.classList.remove('bg-gold-500', 'text-obsidian');
+          b.classList.add('bg-obsidian', 'text-neutral-300', 'border', 'border-neutral-700');
+        });
+        btn.classList.remove('bg-obsidian', 'text-neutral-300', 'border', 'border-neutral-700');
+        btn.classList.add('bg-gold-500', 'text-obsidian');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Proje Detay Modalı
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalContactLink = document.getElementById('modalContactLink');
+
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalImg').src = card.getAttribute('data-img');
+        document.getElementById('modalImg').alt = card.getAttribute('data-title');
+        document.getElementById('modalType').textContent = card.getAttribute('data-type');
+        document.getElementById('modalLocation').textContent = card.getAttribute('data-location');
+        document.getElementById('modalSpecs').textContent = card.getAttribute('data-specs');
+        document.getElementById('modalTitle').textContent = card.getAttribute('data-title');
+        document.getElementById('modalDesc').textContent = card.getAttribute('data-desc');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalContactLink.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // İletişim formu AJAX ile doğrudan selcuk@soyluinsaat.tech adresine gönderim
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formFeedback = document.getElementById('formFeedback');
+    const formError = document.getElementById('formError');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formFeedback.classList.add('hidden');
+      formError.classList.add('hidden');
+
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Gönderiliyor...';
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://formsubmit.co/ajax/selcuk@soyluinsaat.tech', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && (result.success === "true" || result.success === true)) {
+          formFeedback.classList.remove('hidden');
+          contactForm.reset();
+        } else {
+          // İlk aktivasyon gerekiyorsa standart form POST'a yönlendir
+          contactForm.submit();
+        }
+      } catch (err) {
+        formError.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+  </script>
+</body>
+</html>
