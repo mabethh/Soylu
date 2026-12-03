@@ -737,45 +737,54 @@
       </div>
 
       <div class="lg:col-span-7">
-        <form id="contactForm" class="bg-obsidian border gold-border rounded-2xl p-7 sm:p-9 space-y-5">
+        <form id="contactForm" action="https://formsubmit.co/selcuk@soyluinsaat.tech" method="POST" class="bg-obsidian border gold-border rounded-2xl p-7 sm:p-9 space-y-5">
+          <!-- FormSubmit E-Posta Yapılandırması -->
+          <input type="hidden" name="_subject" value="Soylu İnşaat Web Sitesi - Yeni Proje / İletişim Talebi" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label class="block text-xs font-medium text-neutral-300 mb-2">Adınız Soyadınız</label>
-              <input type="text" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
+              <label for="senderName" class="block text-xs font-medium text-neutral-300 mb-2">Adınız Soyadınız</label>
+              <input id="senderName" name="Ad_Soyad" type="text" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-neutral-300 mb-2">Kurum / Firma</label>
-              <input type="text" placeholder="Firma Adı (Opsiyonel)" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
+              <label for="senderCompany" class="block text-xs font-medium text-neutral-300 mb-2">Kurum / Firma</label>
+              <input id="senderCompany" name="Kurum_Firma" type="text" placeholder="Firma Adı (Opsiyonel)" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label class="block text-xs font-medium text-neutral-300 mb-2">E-Posta Adresiniz</label>
-              <input type="email" required placeholder="ornek@firma.com" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
+              <label for="senderEmail" class="block text-xs font-medium text-neutral-300 mb-2">E-Posta Adresiniz</label>
+              <input id="senderEmail" name="email" type="email" required placeholder="ornek@firma.com" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-neutral-300 mb-2">Konu</label>
-              <select class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400">
-                <option>Yeni İnşaat / Taahhüt Projesi</option>
-                <option>Arsa Geliştirme &amp; Yatırım</option>
-                <option>Demir &amp; Yapı Malzemesi Tedariği</option>
-                <option>Kurumsal İş Birliği</option>
+              <label for="senderTopic" class="block text-xs font-medium text-neutral-300 mb-2">Konu</label>
+              <select id="senderTopic" name="Konu" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400">
+                <option value="Yeni İnşaat / Taahhüt Projesi">Yeni İnşaat / Taahhüt Projesi</option>
+                <option value="Arsa Geliştirme & Yatırım">Arsa Geliştirme &amp; Yatırım</option>
+                <option value="Demir & Yapı Malzemesi Tedariği">Demir &amp; Yapı Malzemesi Tedariği</option>
+                <option value="Kurumsal İş Birliği">Kurumsal İş Birliği</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-neutral-300 mb-2">Mesajınız</label>
-            <textarea rows="4" required placeholder="Proje detaylarını veya talebinizi yazabilirsiniz..." class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400"></textarea>
+            <label for="senderMessage" class="block text-xs font-medium text-neutral-300 mb-2">Mesajınız</label>
+            <textarea id="senderMessage" name="Mesaj" rows="4" required placeholder="Proje detaylarını veya talebinizi yazabilirsiniz..." class="w-full px-4 py-3 rounded-lg bg-charcoal border border-neutral-700 text-white text-sm focus:outline-none focus:border-gold-400"></textarea>
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold text-sm hover:brightness-110 transition-all">
+          <button id="submitBtn" type="submit" class="w-full py-3.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold text-sm hover:brightness-110 transition-all">
             Talebi Gönder
           </button>
 
           <p id="formFeedback" class="hidden text-center text-sm text-gold-300 pt-2">
-            Mesajınız alınmıştır. Soylu İnşaat Taahhüt kurumsal ekibi en kısa sürede dönüş yapacaktır.
+            Mesajınız selcuk@soyluinsaat.tech adresine başarıyla iletildi. En kısa sürede dönüş yapılacaktır.
+          </p>
+          <p id="formError" class="hidden text-center text-sm text-red-400 pt-2">
+            Gönderim sırasında bir bağlantı hatası oluştu. Dilerseniz doğrudan <a href="mailto:selcuk@soyluinsaat.tech" class="underline font-semibold">selcuk@soyluinsaat.tech</a> adresine e-posta gönderebilirsiniz.
           </p>
         </form>
       </div>
@@ -837,61 +846,4 @@
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => {
-          b.classList.remove('bg-gold-500', 'text-obsidian');
-          b.classList.add('bg-obsidian', 'text-neutral-300', 'border', 'border-neutral-700');
-        });
-        btn.classList.remove('bg-obsidian', 'text-neutral-300', 'border', 'border-neutral-700');
-        btn.classList.add('bg-gold-500', 'text-obsidian');
-
-        const filter = btn.getAttribute('data-filter');
-        projectCards.forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Proje Detay Modalı
-    const modal = document.getElementById('projectModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const modalContactLink = document.getElementById('modalContactLink');
-
-    projectCards.forEach(card => {
-      card.addEventListener('click', () => {
-        document.getElementById('modalImg').src = card.getAttribute('data-img');
-        document.getElementById('modalImg').alt = card.getAttribute('data-title');
-        document.getElementById('modalType').textContent = card.getAttribute('data-type');
-        document.getElementById('modalLocation').textContent = card.getAttribute('data-location');
-        document.getElementById('modalSpecs').textContent = card.getAttribute('data-specs');
-        document.getElementById('modalTitle').textContent = card.getAttribute('data-title');
-        document.getElementById('modalDesc').textContent = card.getAttribute('data-desc');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      });
-    });
-
-    const closeModal = () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    closeModalBtn.addEventListener('click', closeModal);
-    modalContactLink.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    // İletişim formu geri bildirimi
-    const contactForm = document.getElementById('contactForm');
-    const formFeedback = document.getElementById('formFeedback');
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      formFeedback.classList.remove('hidden');
-      contactForm.reset();
-    });
-  </script>
-</body>
-</html>
+          b.classList.
