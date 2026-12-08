@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://soyluinsaat.tech/sitemap.xml
